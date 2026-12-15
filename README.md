@@ -15,25 +15,25 @@ CarMotors Taller Automotriz.
 Actualmente el taller lleva un control manual:
 - agendas de papel. 
 - facturas a mano.
-- Inventario sin documentación.
+- Inventario sin documentacion.
 ---
 ### Se busca evitar:
 ---
-- Fugas de efectivo en repuestos a raíz de la falta de control de inventario preciso.
+- Fugas de efectivo en repuestos a raiz de la falta de control de iventario preciso.
 	- Recompra de repuestos existentes.
-	- Atrazos en reparaciones por la falta de información.
+	- Atrazo en reparaciones por la falta de informacion.
 - Falta de profesionalismo en el servicio al cliente.
 	- Facturas a mano.
 	- Presupuestos manuales.
 	- Carecimiento de historial de servicio formal.
-- Planificación ineficiente.
-	- Falta de asignación de trabajos a técnicos.
-	- Falta de orden con los vehículos en espera.
-	- Falta de status de las órdenes como EN ESPERA, EN PROCESO O LISTO PARA ENTREGA.
-- Carecimiento de visión de negocio. Responder preguntas como:
-	- Cuál es el servicio más rentable?
-	- Qué técnico es el más productivo?
-	- Qué proveedores nos ofrecen los mejores productos y precios?
+- Planificacion ineficiente.
+	- Falta de asignacion de trabajaos a tecnicos.
+	- Falta de orden con los vehiculos en espera.
+	- falta de status de las ordenes como EN ESPERA, EN PROCESO O LISTO PARA ENTREGA.
+- Carecimiento de vision de negocio. Responder preguntas como:
+	- Cual es el servicio mas rentable?
+	- Que tecnico es el mas productivo?
+	- Que proveedores nos ofrecen los mejores productos y precios?
 ----
 # MODERNIZACIÓN
 
@@ -41,38 +41,38 @@ Creación de un Sistema de Gestión de Taller (SGT).
 ---
 ## OBJETIVOS
 - Modernización en la operación.
-- Digitalizar y optimizar la operación.
+- Digitalizar y optimizar la operacion.
 
-# Módulos y Funcionalidades del sistema
+# Modulos y Funcionalidades del sistema
 
-## 1. Módulo de gestión de inventario.
+## 1. Modulo de gestión de inventario.
 ----
 | **Registro detallado de repuestos** | **Trazabilidad de lotes** | **Alertas Automáticas** |
 | :--- | :--- | :--- |
 |Ficha Completa para cada repuesto | Identificador único | Generador de alertas |
-| Incluye nombre, tipo, marca, proveedor asociado, cantidad en stock y un stock mínimo para alertas. | Vinculado a su proveedor y fecha de ingreso, permitiendo un seguimiento completo | Para repuestos que estén por debajo de su stock mínimo o cercanos a su fecha de caducidad |  |
+| Incluye nombre, tipo, marca, proveedor asociado, cantidad en stock y un stock mínimo para alertas. | Vinvulado a su proveedor y fecha de ingreso permitiendo un seguimiento completo | Para repuestos que esten por debajo de su stock mínimo o cercanos a su fecha de caducidad |  |
 
 
-## 2. Módulo de gestión de Servicios.
+## 2. Modulo de gestión de Servicios.
 ---
-| **Registro de órdenes de Servicio** | **Asignación de Repuestos y Técnicos** | **Regla de Negocio Crítica** | **Seguimiento de estado** |
+| **Registro de órdenes de Servicio** | **Asignación de Rpuestos y Técnicos** | **Regla de Negocio Crítica** | **Seguimiento de estado** |
 | :--- | :--- | :--- | :--- |
-Creación de una orden por cada vehículo que ingresa, detallando el cliente, datos del vehículo (marca, modelo, placa), tipo de mantenimiento (preventivo o correctivo) y una descripción del problema. |  El sistema permitirá asignar a la orden de servicio los técnicos responsables y los repuestos necesarios. | Al asignar un repuesto a una orden de servicio, su estado en inventario debe cambiar a "Reservado". Cuando el servicio se marca como "Completado", el stock del repuesto debe deducirse permanentemente del inventario. | Cada orden de servicio tendrá un estado claro en su ciclo de vida: Pendiente, en Proceso, Completado, Facturado, Entregado. |
-## 3. Módulo de Gestión de clientes.
+Creación de una orden por cada vehículo que ingresa, detallando el cliente, datos del vehículo (Marca, Modelo, Placa), Tipo de Mantenimiento (Preventivo o Correctivo) Y una descripcion del problema. |  El sistema permitirá asignar a la orden de servicio los técnicos responsables y los repuestos necesarios. | Al Asignar un repuesto a una orden de servicio, su estado en inventario debe cambiar a "Reservado". Cuando el servicio se marca como "Completado", el stock del repuesto debe deducirse permanentemente del inventario. | Cada ordende servicio tendrá un estado claro en su ciclo de vida: Pendiente, en Proceso, Completado, Facturado, Entregado. |
+## 3. Móduo de Gestión de clientes.
 ---
-| **Perfil del cliente** | **Recordatorios Automáticos** |
+| **Perfil del cliente** | **Recordatorios Automátios** |
 | :--- | :--- |
 | Registro de datos de contacto y un historial completo de todos los vehículos que ha traído al taller y los servicios que se le han realizado. | El sistema debe ser capaz de generar un reporte de clientes a quienes se les deba notificar sobre su próximo mantenimiento |
 ## 4. Módulo de Facturación y Reportes.
 ---
-| **Generación de factura en texto plano** | **Reportes Gerenciales** |
+| **Generación de factura en texto Plano** | **Reportes Gerenciales** |
 | :--- | :--- |
-| Al completar un servicio, el sistema debe generar una factura detallada en formato de texto. La factura debe incluir los datos del cliente y el vehículo, y un desglose completo de los costos: repuestos utilizados con su precio y costo de la mano de obra. | - Servicios más solicitados. - Productividad por técnico. - Análisis de consumo de repuestos |
+| Al completar unn servicio, el sistema debe generar ua factura etallada en formato de texto. La factura debe incluir los datos del cliente y el vehículo, y un desglose completo de los costos: repuestos utilizados con su precio y costo de la mano de obra. | - Servicios mase solicitados. - Productividad po técnico. - Analisis de consumo de repuestos|
 ## 5. Módulo de Gestión de Proveedores.
 ---
-| **Base de Datos de Proveedores** | **Catálogos de {productos [pr {proveedor** | **Evaluación de Desempeño** |
+| **Base de Datos de Proveedores** | **Catálogos de {rpductos [pr {rpveedor** | **Evaluación de Desempeño** |
 | :--- | :--- | :--- |
-| Registro de información de contacto de cada proveedor | Un registro de qué repuestos suministró cada proveedor y a qué costo | Sistema para calificar a los proveedores basado en la calidad de sus productos y la puntualidad de sus entregas |
+| Registro de información de contacto de cada proveedor | Un registro de que repuestos suministro cada proveedor y a qué costo | Soste,a[araca;ofocar a los proveedores nasado en la calidad de sus productos y la puntualidad de sus entregas |
 
 ---
 # Modelo de Datis (Base de Datos) SQL
@@ -180,18 +180,24 @@ CREATE TABLE facturas (
 ```java
 carmotors-sgt/
 ├── pom.xml                 → Java 17, mysql-connector-j, exec-maven-plugin
-├── .gitignore              → VisualStudioCode, JAVA,  NetBeans. 
+├── .gitignore              → target, *.class, *.log, IDEs, NetBeans, db.properties
 ├── README.md               → todas las secciones obligatorias
-├── database/schema.sql     → tablas existentes más las que se agregarán basadas en el enfoque del servicio.
-├── database/data.sql       → dataset
-├── docs/                   → diagrama.png
+├── database/schema.sql     → tus tablas + las que faltaban
+├── database/data.sql       → datos de ejemplo
+├── docs/                   → aquí va el diagrama-er.png
 └── src/main/java/com/carmotors/
     ├── Main.java           → crea los objetos y los conecta
-    ├── config/             → Conexión
-    ├── model/              → entidades, enums
-    ├── dao/ + dao/impl/    → GenericDAO, AbstractJdbcDAO, DAOFactory
+    ├── config/             → ConexionBD (Singleton), TransactionManager
+    ├── model/              → entidades, enums, DTOs
+    ├── dao/ + dao/impl/    → GenericDAO, AbstractJdbcDAO, DAOFactory, 12 DAOs
     ├── service/            → 6 servicios + estado/ factura/ observer/
     ├── controller/         → 5 controladores (uno por módulo)
-    └── view/               → menús de consola con métodos de acuerdo a lo requerido.
+    └── view/               → menús de consola```
 
 ````
+
+
+# Aplicación de la lógica de negocio en código.
+
+| - Base de datos | - config = connection | - lógica DAO | - dominio/model | ORM | CRUD |
+| --- | --- | --- | --- | --- | --- |
