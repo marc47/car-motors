@@ -181,9 +181,10 @@ CREATE TABLE facturas (
 carmotors-sgt/
 ├── pom.xml                 → Java 17, mysql-connector-j, exec-maven-plugin
 ├── .gitignore              → target, *.class, *.log, IDEs, NetBeans, db.properties
-├── README.md               → todas las secciones obligatorias
-├── database/schema.sql     → tus tablas + las que faltaban
-├── database/data.sql       → datos de ejemplo
+├── README.md
+├── database/               → todas las secciones obligatorias
+    ├── database/schema.sql     → tus tablas + las que faltaban
+    ├── database/data.sql       → datos de ejemplo
 ├── docs/                   → aquí va el diagrama-er.png
 └── src/main/java/com/carmotors/
     ├── Main.java           → crea los objetos y los conecta

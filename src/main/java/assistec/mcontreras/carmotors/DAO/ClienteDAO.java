@@ -28,7 +28,7 @@ public class ClienteDAO implements IClienteDAO{
                 var cliente = new Cliente();
                 cliente.setId(rs.getInt("id"));
                 cliente.setNombre(rs.getString("nombre"));
-                cliente.setDocumento_identidad(rs.getInt("documentoIdentidad"));
+                cliente.setDocumentoIdentidad(rs.getInt("documentoIdentidad"));
                 cliente.setTelefono(rs.getInt("telefono"));
                 cliente.setEmail(rs.getString("email"));
                 clientes.add(cliente);
@@ -59,7 +59,7 @@ public class ClienteDAO implements IClienteDAO{
             rs = ps.executeQuery();
             if(rs.next()){
                 cliente.setNombre(rs.getString("nombre"));
-                cliente.setDocumento_identidad(rs.getInt("documentoIdentidad"));
+                cliente.setDocumentoIdentidad(rs.getInt("documentoIdentidad"));
                 cliente.setTelefono(rs.getInt("telefono"));
                 cliente.setEmail(rs.getString("email"));
                 return true;
