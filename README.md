@@ -202,3 +202,43 @@ carmotors-sgt/
 
 | - Base de datos | - config = connection | - lógica DAO | - dominio/model | ORM | CRUD |
 | --- | --- | --- | --- | --- | --- |
+
+## Clientes
+
+El módulo de clientes es un CRUD de consola separado en capas. Se abre con la opción `3. Clientes` del menú principal.
+
+| Capa | Clase | Responsabilidad |
+| :--- | :--- | :--- |
+| Modelo | [`Cliente`](src/main/java/assistec/mcontreras/carmotors/model/Cliente.java) | Representa una fila de la tabla `clientes`. |
+| Vista | [`ClienteView`](src/main/java/assistec/mcontreras/carmotors/view/ClienteView.java) | Muestra el menú y los resultados, pide los datos y valida lo que se escribe. |
+| Controlador | [`ClienteController`](src/main/java/assistec/mcontreras/carmotors/controller/ClienteController.java) | Recibe la opción elegida y coordina la vista con el DAO. |
+| Contrato DAO | [`IClienteDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/IClienteDAO.java) | Define las operaciones disponibles sobre clientes. |
+| DAO | [`ClienteDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/ClienteDAO.java) | Ejecuta el SQL con JDBC y convierte los resultados en objetos `Cliente`. |
+| Conexión | [`Conexion`](src/main/java/assistec/mcontreras/carmotors/connection/Conexion.java) | Abre la conexión a la base de datos MySQL `car_motors`. |
+
+### Flujo
+
+```text
+Main → ClienteController ─┬─→ ClienteView (pide y muestra datos)
+                          └─→ IClienteDAO / ClienteDAO → Conexion → MySQL
+```
+
+`Main` crea la vista y el DAO y se los pasa al controlador por el constructor. El controlador depende de la interfaz `IClienteDAO`, no de `ClienteDAO`, por lo que se puede cambiar la implementación sin modificarlo. La vista no accede a la base de datos y el DAO no conoce el menú.
+
+### Operaciones
+
+| Opción | Método del DAO | Lógica |
+| :--- | :--- | :--- |
+| 1. Listar | `listarClientes` | Obtiene todos los clientes ordenados por ID. |
+| 2. Buscar por ID | `buscarClientePorId` | Recibe un `Cliente` que solo tiene el ID, completa sus demás datos y devuelve `true` si existe. |
+| 3. Agregar | `agregarCliente` | Pide todos los datos e inserta el cliente. El ID lo genera la base de datos. |
+| 4. Modificar | `modificarCliente` | Busca el cliente, muestra sus valores actuales y guarda los cambios. Enter conserva el valor actual. |
+| 5. Eliminar | `eliminarCliente` | Busca el cliente, lo muestra y pide confirmación (`s/n`) antes de borrarlo. |
+| 6. Volver | No aplica | Termina el ciclo y regresa al menú principal. |
+
+Modificar y eliminar siempre buscan primero el cliente. Si el ID no existe, se muestra un aviso y la operación no continúa.
+
+
+### Pendiente
+
+Todavía no están implementados el historial de vehículos y servicios del cliente ni el reporte de próximos mantenimientos.
