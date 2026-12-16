@@ -7,8 +7,8 @@ import java.util.Objects;
 public class Cliente {
     private int id;
     private String nombre;
-    private double documentoIdentidad;
-    private double telefono;
+    private String documentoIdentidad;
+    private String telefono;
     private String email;
     
     public Cliente(){}
@@ -17,7 +17,7 @@ public class Cliente {
         this.id = id;
     }
 
-    public Cliente(int id, String nombre, double documentoIdentidad, double telefono, String email) {
+    public Cliente(int id, String nombre, String documentoIdentidad, String telefono, String email) {
         this.id = id;
         this.nombre = nombre;
         this.documentoIdentidad = documentoIdentidad;
@@ -25,8 +25,11 @@ public class Cliente {
         this.email = email;
     }
 
-    public Cliente(String marco, int i, int i0, String marcogmailcom) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Cliente(String nombre, String documentoIdentidad, String telefono, String email) {
+        this.nombre = nombre;
+        this.documentoIdentidad = documentoIdentidad;
+        this.telefono = telefono;
+        this.email = email;
     }
 
     public int getId() {
@@ -45,19 +48,19 @@ public class Cliente {
         this.nombre = nombre;
     }
 
-    public double getDocumentoIdentidad() {
+    public String getDocumentoIdentidad() {
         return documentoIdentidad;
     }
 
-    public void setDocumentoIdentidad(double documento_identidad) {
+    public void setDocumentoIdentidad(String documento_identidad) {
         this.documentoIdentidad = documento_identidad;
     }
 
-    public double getTelefono() {
+    public String getTelefono() {
         return telefono;
     }
 
-    public void setTelefono(double telefono) {
+    public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
 
@@ -81,8 +84,8 @@ public class Cliente {
         int hash = 3;
         hash = 23 * hash + this.id;
         hash = 23 * hash + Objects.hashCode(this.nombre);
-        hash = 23 * hash + (int) (Double.doubleToLongBits(this.documentoIdentidad) ^ (Double.doubleToLongBits(this.documentoIdentidad) >>> 32));
-        hash = 23 * hash + (int) (Double.doubleToLongBits(this.telefono) ^ (Double.doubleToLongBits(this.telefono) >>> 32));
+        hash = 23 * hash + Objects.hashCode(this.documentoIdentidad);
+        hash = 23 * hash + Objects.hashCode(this.telefono);
         hash = 23 * hash + Objects.hashCode(this.email);
         return hash;
     }
@@ -102,10 +105,10 @@ public class Cliente {
         if (this.id != other.id) {
             return false;
         }
-        if (Double.doubleToLongBits(this.documentoIdentidad) != Double.doubleToLongBits(other.documentoIdentidad)) {
+        if (!Objects.equals(this.documentoIdentidad, other.documentoIdentidad)) {
             return false;
         }
-        if (Double.doubleToLongBits(this.telefono) != Double.doubleToLongBits(other.telefono)) {
+        if (!Objects.equals(this.telefono, other.telefono)) {
             return false;
         }
         if (!Objects.equals(this.nombre, other.nombre)) {

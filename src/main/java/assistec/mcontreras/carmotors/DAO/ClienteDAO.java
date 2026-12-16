@@ -1,14 +1,15 @@
 
 package assistec.mcontreras.carmotors.DAO;
 
-import assistec.mcontreras.carmotors.connection.Conexion;
-import static assistec.mcontreras.carmotors.connection.Conexion.getConexion;
-import java.sql.PreparedStatement;
-import java.util.List;
-import assistec.mcontreras.carmotors.model.Cliente;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.List;
+
+import assistec.mcontreras.carmotors.connection.Conexion;
+import static assistec.mcontreras.carmotors.connection.Conexion.getConexion;
+import assistec.mcontreras.carmotors.model.Cliente;
 
 
 
@@ -28,8 +29,8 @@ public class ClienteDAO implements IClienteDAO{
                 var cliente = new Cliente();
                 cliente.setId(rs.getInt("id"));
                 cliente.setNombre(rs.getString("nombre"));
-                cliente.setDocumentoIdentidad(rs.getInt("documentoIdentidad"));
-                cliente.setTelefono(rs.getInt("telefono"));
+                cliente.setDocumentoIdentidad(rs.getString("documento_identidad"));
+                cliente.setTelefono(rs.getString("telefono"));
                 cliente.setEmail(rs.getString("email"));
                 clientes.add(cliente);
             }
@@ -59,8 +60,8 @@ public class ClienteDAO implements IClienteDAO{
             rs = ps.executeQuery();
             if(rs.next()){
                 cliente.setNombre(rs.getString("nombre"));
-                cliente.setDocumentoIdentidad(rs.getInt("documentoIdentidad"));
-                cliente.setTelefono(rs.getInt("telefono"));
+                cliente.setDocumentoIdentidad(rs.getString("documento_identidad"));
+                cliente.setTelefono(rs.getString("telefono"));
                 cliente.setEmail(rs.getString("email"));
                 return true;
             }
@@ -86,8 +87,8 @@ public class ClienteDAO implements IClienteDAO{
         try {
             ps = con.prepareStatement(sql);
             ps.setString(1, cliente.getNombre());
-            ps.setDouble(2, cliente.getDocumentoIdentidad());
-            ps.setInt(3, (int) cliente.getTelefono());
+            ps.setString(2, cliente.getDocumentoIdentidad());
+            ps.setString(3, cliente.getTelefono());
             ps.setString(4, cliente.getEmail());
             ps.execute();
             return true;
@@ -95,23 +96,65 @@ public class ClienteDAO implements IClienteDAO{
         }catch (Exception e){
             System.out.println("Error al agregar al cliente: " + e.getMessage());
         }
-        try{
-           con.close();
-        }catch (Exception e) {
+        finally {
+            try{
+                con.close();
+            }catch (Exception e) {
                 System.out.println("Error al cerrar la conexion: " + e.getMessage());
-        }    
+            }
+        }
         return false;
 
     }
 
     @Override
     public boolean modificarCliente(Cliente cliente) {
-        throw new UnsupportedOperationException("Not supported yet."); 
+        PreparedStatement ps;
+        Connection con = getConexion();
+        String sql = "UPDATE clientes SET nombre = ?, documento_identidad = ?, telefono = ?, email = ? WHERE id = ?";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setString(1, cliente.getNombre());
+            ps.setString(2, cliente.getDocumentoIdentidad());
+            ps.setString(3, cliente.getTelefono());
+            ps.setString(4, cliente.getEmail());
+            ps.setInt(5, cliente.getId());
+            ps.execute();
+            return true;
+        }catch (Exception e){
+            System.out.println("Error al modificar cliente: " + e.getMessage());
+        }
+        finally {
+            try{
+                con.close();
+            }catch (Exception e) {
+                System.out.println("Error al cerrar la conexion: " + e.getMessage());
+            }
+        }
+        return false;
     }
 
     @Override
     public boolean eliminarCliente(Cliente cliente) {
-        throw new UnsupportedOperationException("Not supported yet."); 
+        PreparedStatement ps;
+        Connection con = getConexion();
+        String sql = "DELETE FROM clientes WHERE id = ?";
+        try {
+            ps = con.prepareStatement(sql);
+            ps.setInt(1, cliente.getId());
+            ps.execute();
+            return true;
+        }catch (Exception e){
+            System.out.println("Error al eliminar cliente: " + e.getMessage());
+        }
+        finally {
+            try{
+                con.close();
+            }catch (Exception e) {
+                System.out.println("Error al cerrar la conexion: " + e.getMessage());
+            }
+        }
+        return false;
     }
     
     
@@ -128,7 +171,7 @@ public class ClienteDAO implements IClienteDAO{
         else
             System.out.println("No se encontro cliente: " + cliente1);*/
         
-     var nuevoCliente = new Cliente("Marco", 82188, 33197954, "marco@gmail.com");
+     var nuevoCliente = new Cliente("Marco", "82188", "33197954", "marco@gmail.com");
      var agregado = clienteDao.agregarCliente(nuevoCliente);
         if(agregado)
             System.out.println("Cliente agregado: " + nuevoCliente);

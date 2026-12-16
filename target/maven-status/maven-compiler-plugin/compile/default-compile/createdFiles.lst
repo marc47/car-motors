@@ -1,8 +1,10 @@
 assistec/mcontreras/carmotors/model/Cliente.class
 assistec/mcontreras/carmotors/model/Lote.class
+assistec/mcontreras/carmotors/controller/ClienteController.class
 assistec/mcontreras/carmotors/Main.class
 assistec/mcontreras/carmotors/model/Proveedor.class
 assistec/mcontreras/carmotors/service/Facturacion.class
+assistec/mcontreras/carmotors/view/ClienteView.class
 assistec/mcontreras/carmotors/DAO/ClienteDAO.class
 assistec/mcontreras/carmotors/connection/Conexion.class
 assistec/mcontreras/carmotors/DAO/IClienteDAO.class
