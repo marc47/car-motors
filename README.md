@@ -242,3 +242,23 @@ Modificar y eliminar siempre buscan primero el cliente. Si el ID no existe, se m
 ### Pendiente
 
 Todavía no están implementados el historial de vehículos y servicios del cliente ni el reporte de próximos mantenimientos.
+
+## Reporte de tiempos promedio de reparación
+
+Muestra cuánto tarda el taller en completar un servicio y compara el mantenimiento preventivo con el correctivo. Al iniciar el programa, elige el rol **Administrador** y abre `6. Reportes (Administrador)` → `1. Ver Tiempos Promedio de Reparación`.
+
+El rol solo controla qué opciones se muestran: todavía no hay usuarios ni contraseñas.
+
+| Capa | Clase | Responsabilidad |
+| :--- | :--- | :--- |
+| DAO | [`ServicioDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/ServicioDAO.java) | Devuelve los servicios con `fecha_recepcion` y `fecha_entrega`. |
+| Servicio | [`ServicioService`](src/main/java/assistec/mcontreras/carmotors/service/ServicioService.java) | Calcula cada duración con `Duration` y la promedia por tipo con `Collectors.groupingBy` y `Collectors.averagingLong`. |
+| Controlador | [`ReporteController`](src/main/java/assistec/mcontreras/carmotors/controller/ReporteController.java) | Atiende el menú de reportes y conecta la vista con el servicio. |
+| Vista | [`ReporteView`](src/main/java/assistec/mcontreras/carmotors/view/ReporteView.java) | Muestra el informe en días, horas y minutos. |
+
+### Reglas del cálculo
+
+- La duración es tiempo de calendario: incluye noches y fines de semana.
+- Los servicios sin entrega no se incluyen, y los que tienen una entrega anterior a la recepción se descartan.
+- Los servicios sin tipo de mantenimiento se agrupan como `Sin clasificar`.
+

@@ -9,8 +9,8 @@ public class Conexion {
         Connection conexion = null;
         var database = "car_motors";
         var url = "jdbc:mysql://localhost:3306/" + database;
-        var user = "root";
-        var password = "M@rinne47";
+        var user = "campus2023";
+        var password = "campus2023";
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             conexion = DriverManager.getConnection(url, user, password);

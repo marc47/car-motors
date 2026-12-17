@@ -4,8 +4,13 @@ package assistec.mcontreras.carmotors;
 import java.util.Scanner;
 
 import assistec.mcontreras.carmotors.DAO.ClienteDAO;
+import assistec.mcontreras.carmotors.DAO.ServicioDAO;
 import assistec.mcontreras.carmotors.controller.ClienteController;
+import assistec.mcontreras.carmotors.controller.ReporteController;
+import assistec.mcontreras.carmotors.model.Rol;
+import assistec.mcontreras.carmotors.service.ServicioService;
 import assistec.mcontreras.carmotors.view.ClienteView;
+import assistec.mcontreras.carmotors.view.ReporteView;
 
 
 public class Main {
@@ -20,6 +25,9 @@ public class Main {
         
         var scanner = new Scanner(System.in);
         var clienteController = new ClienteController(new ClienteView(scanner), new ClienteDAO());
+        var reporteController = new ReporteController(
+                new ReporteView(scanner), new ServicioService(new ServicioDAO()));
+        var rol = pedirRol(scanner);
         String option;
         
         do {
@@ -33,18 +41,41 @@ public class Main {
             System.out.println("4. Facturación");
             // Este modulo ademas de generar facturas debe llevar la seccion de reporteria General 
             System.out.println("5. Proveedores");
-            System.out.println("6. Salir");
+            if (rol == Rol.ADMINISTRADOR) {
+                // Reportes administrativos: tiempos promedio de reparacion por tipo de mantenimiento
+                System.out.println("6. Reportes (Administrador)");
+            }
+            System.out.println("7. Salir");
             System.out.print("Elige una opcion: ");
             option = scanner.nextLine().trim();
             
             switch (option) {
                 case "3" -> clienteController.iniciar();
                 case "1", "2", "4", "5" -> System.out.println("Modulo no disponible todavia.");
-                case "6" -> System.out.println("Hasta luego!");
+                case "6" -> {
+                    if (rol == Rol.ADMINISTRADOR) {
+                        reporteController.iniciar();
+                    } else {
+                        System.out.println("Opcion no valida.");
+                    }
+                }
+                case "7" -> System.out.println("Hasta luego!");
                 default -> System.out.println("Opcion no valida.");
             }
-        } while (!option.equals("6"));
+        } while (!option.equals("7"));
         
+    }
+
+    // Solo decide que opciones se muestran; la base de datos no tiene usuarios ni contrasenas.
+    private static Rol pedirRol(Scanner scanner) {
+        while (true) {
+            System.out.print("Rol (1. Administrador, 2. Empleado): ");
+            switch (scanner.nextLine().trim()) {
+                case "1" -> { return Rol.ADMINISTRADOR; }
+                case "2" -> { return Rol.EMPLEADO; }
+                default -> System.out.println("Opcion no valida.");
+            }
+        }
     }
     
     
