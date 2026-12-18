@@ -7,10 +7,10 @@ import assistec.mcontreras.carmotors.DAO.IVehiculoDAO;
 import assistec.mcontreras.carmotors.model.Cliente;
 import assistec.mcontreras.carmotors.model.Vehiculo;
 
-// Reglas de negocio de los vehiculos: validaciones antes de guardar en la base de datos.
+// Reglas de negocio de los vehiculos.
 public class VehiculoService {
 
-    // Placa guatemalteca: letra(s) del tipo + 3 numeros + 3 letras (ej. P-123ABC).
+    // Placa guatemalteca: letra del tipo + 3 numeros + 3 letras.
     // Tipos: P = Particular, M = Moto, C = Comercial, A = Alquiler, U = Urbano,
     //        O = Oficial, TC = Transporte de carga, CD = Cuerpo diplomatico, MI = Mision internacional.
     // Se guarda sin guion: P123ABC.
