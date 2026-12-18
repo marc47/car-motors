@@ -4,9 +4,6 @@ CREATE DATABASE car_motors CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
 USE car_motors;
 
 
-
-
-
 CREATE TABLE repuesto_tipos (
 	id INT AUTO_INCREMENT PRIMARY KEY, 
 	nombre VARCHAR(100) UNIQUE NOT NULL

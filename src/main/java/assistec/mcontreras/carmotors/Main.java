@@ -4,13 +4,20 @@ package assistec.mcontreras.carmotors;
 import java.util.Scanner;
 
 import assistec.mcontreras.carmotors.DAO.ClienteDAO;
+import assistec.mcontreras.carmotors.DAO.MantenimientoTipoDAO;
 import assistec.mcontreras.carmotors.DAO.ServicioDAO;
+import assistec.mcontreras.carmotors.DAO.VehiculoDAO;
 import assistec.mcontreras.carmotors.controller.ClienteController;
 import assistec.mcontreras.carmotors.controller.ReporteController;
+import assistec.mcontreras.carmotors.controller.ServicioController;
+import assistec.mcontreras.carmotors.controller.VehiculoController;
 import assistec.mcontreras.carmotors.model.Rol;
 import assistec.mcontreras.carmotors.service.ServicioService;
+import assistec.mcontreras.carmotors.service.VehiculoService;
 import assistec.mcontreras.carmotors.view.ClienteView;
 import assistec.mcontreras.carmotors.view.ReporteView;
+import assistec.mcontreras.carmotors.view.ServicioView;
+import assistec.mcontreras.carmotors.view.VehiculoView;
 
 
 public class Main {
@@ -24,9 +31,22 @@ public class Main {
     public static void Menu(){
         
         var scanner = new Scanner(System.in);
-        var clienteController = new ClienteController(new ClienteView(scanner), new ClienteDAO());
-        var reporteController = new ReporteController(
-                new ReporteView(scanner), new ServicioService(new ServicioDAO()));
+
+        // DAO: acceso a datos
+        var clienteDao = new ClienteDAO();
+        var vehiculoDao = new VehiculoDAO();
+        var servicioDao = new ServicioDAO();
+        var mantenimientoTipoDao = new MantenimientoTipoDAO();
+
+        // Servicios: reglas de negocio
+        var vehiculoService = new VehiculoService(vehiculoDao, clienteDao);
+        var servicioService = new ServicioService(servicioDao, vehiculoDao, mantenimientoTipoDao);
+
+        // Controladores: unen cada vista con su servicio
+        var clienteController = new ClienteController(new ClienteView(scanner), clienteDao);
+        var vehiculoController = new VehiculoController(new VehiculoView(scanner), vehiculoService);
+        var servicioController = new ServicioController(new ServicioView(scanner), servicioService, vehiculoController);
+        var reporteController = new ReporteController(new ReporteView(scanner), servicioService);
         var rol = pedirRol(scanner);
         String option;
         
@@ -50,8 +70,9 @@ public class Main {
             option = scanner.nextLine().trim();
             
             switch (option) {
+                case "2" -> servicioController.iniciar();
                 case "3" -> clienteController.iniciar();
-                case "1", "2", "4", "5" -> System.out.println("Modulo no disponible todavia.");
+                case "1", "4", "5" -> System.out.println("Modulo no disponible todavia.");
                 case "6" -> {
                     if (rol == Rol.ADMINISTRADOR) {
                         reporteController.iniciar();
