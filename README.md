@@ -243,6 +243,90 @@ Modificar y eliminar siempre buscan primero el cliente. Si el ID no existe, se m
 
 Todavía no están implementados el historial de vehículos y servicios del cliente ni el reporte de próximos mantenimientos.
 
+## Servicios y vehículos
+
+Permite registrar **órdenes de servicio** para vehículos existentes, con su **tipo de mantenimiento** (Preventivo o Correctivo), y administrar los **vehículos** de cada cliente. Se abre con la opción `2. Servicios` del menú principal; la gestión de vehículos está en `2. Servicios` → `4. Vehículos`.
+
+> 🇬🇹 Los datos están adaptados a Guatemala: placas con el formato `P-123ABC`, montos en quetzales (`Q`), DPI de 13 dígitos y teléfonos de 8 dígitos.
+
+### Clases
+
+| Capa | Clase | Estado | Responsabilidad |
+| :--- | :--- | :---: | :--- |
+| Modelo | [`MantenimientoTipo`](src/main/java/assistec/mcontreras/carmotors/model/MantenimientoTipo.java) | 🆕 Nueva | Representa la tabla de consulta `mantenimiento_tipos` (Preventivo, Correctivo). |
+| Modelo | [`Vehiculo`](src/main/java/assistec/mcontreras/carmotors/model/Vehiculo.java) | 🔧 Corregida | Representa la tabla `vehiculos`. Sus atributos dejaron de ser `static`, `modelo` pasó a `String` y se agregó `clienteId`. |
+| Modelo | [`Servicio`](src/main/java/assistec/mcontreras/carmotors/model/Servicio.java) | ✏️ Actualizada | Orden de servicio. Agrega `placa` y `estado`, que llegan por `JOIN` para mostrar el listado legible. |
+| Contrato DAO | [`IMantenimientoTipoDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/IMantenimientoTipoDAO.java) | 🆕 Nueva | Define la consulta de tipos de mantenimiento. |
+| DAO | [`MantenimientoTipoDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/MantenimientoTipoDAO.java) | 🆕 Nueva | Lista los tipos y busca uno por ID (solo lectura). |
+| Contrato DAO | [`IVehiculoDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/IVehiculoDAO.java) | 🆕 Nueva | Define el CRUD de vehículos. |
+| DAO | [`VehiculoDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/VehiculoDAO.java) | 🆕 Nueva | Lista, busca (por ID y placa), agrega, modifica y elimina vehículos. |
+| Contrato DAO | [`IServicioDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/IServicioDAO.java) | ✏️ Actualizada | Agrega `listarServicios` y `agregarServicio`. |
+| DAO | [`ServicioDAO`](src/main/java/assistec/mcontreras/carmotors/DAO/ServicioDAO.java) | ✏️ Actualizada | Lista órdenes con placa, tipo y estado; guarda órdenes nuevas y recupera el ID generado. |
+| Servicio | [`VehiculoService`](src/main/java/assistec/mcontreras/carmotors/service/VehiculoService.java) | 🆕 Nueva | Valida la placa guatemalteca, evita placas repetidas y verifica que el cliente exista. |
+| Servicio | [`ServicioService`](src/main/java/assistec/mcontreras/carmotors/service/ServicioService.java) | ✏️ Actualizada | Valida la orden, asigna fecha de recepción y estado **Pendiente**, y filtra órdenes por tipo con Streams. |
+| Controlador | [`VehiculoController`](src/main/java/assistec/mcontreras/carmotors/controller/VehiculoController.java) | 🆕 Nueva | Atiende el menú de vehículos y conecta la vista con `VehiculoService`. |
+| Controlador | [`ServicioController`](src/main/java/assistec/mcontreras/carmotors/controller/ServicioController.java) | 🆕 Nueva | Atiende el menú de servicios y guía el registro de una orden paso a paso. |
+| Vista | [`VehiculoView`](src/main/java/assistec/mcontreras/carmotors/view/VehiculoView.java) | 🆕 Nueva | Muestra el menú de vehículos y pide sus datos. |
+| Vista | [`ServicioView`](src/main/java/assistec/mcontreras/carmotors/view/ServicioView.java) | 🆕 Nueva | Muestra el listado de órdenes en tabla y pide los datos de una orden nueva. |
+| Principal | [`Main`](src/main/java/assistec/mcontreras/carmotors/Main.java) | ✏️ Actualizada | Crea DAO, servicios y controladores, y activa la opción `2. Servicios`. |
+| Base de datos | [`data.sql`](database/data.sql) | ✏️ Actualizada | Carga estados, tipos de mantenimiento, clientes, vehículos y órdenes de ejemplo. |
+
+### Flujo
+
+```text
+Main → ServicioController ─┬─→ ServicioView
+                           ├─→ ServicioService ─┬─→ ServicioDAO ─────────→ servicios
+                           │                    ├─→ VehiculoDAO ─────────→ vehiculos
+                           │                    └─→ MantenimientoTipoDAO ─→ mantenimiento_tipos
+                           └─→ VehiculoController ─┬─→ VehiculoView
+                                                   └─→ VehiculoService ─┬─→ VehiculoDAO → vehiculos
+                                                                        └─→ ClienteDAO ──→ clientes
+```
+
+La vista solo habla con su controlador, el controlador con su servicio, y el servicio usa los DAO. Todos reciben sus dependencias por constructor desde `Main` y dependen de interfaces (`IVehiculoDAO`, `IServicioDAO`…).
+
+### Operaciones de servicios
+
+| Opción | Lógica |
+| :--- | :--- |
+| 1. Listar órdenes | Muestra todas las órdenes con placa, tipo, estado, fecha de recepción y mano de obra en quetzales. |
+| 2. Registrar orden | Pide la placa y verifica que el vehículo exista, muestra los tipos de mantenimiento, pide descripción y mano de obra, y guarda la orden en estado **Pendiente**. |
+| 3. Listar por tipo | Filtra las órdenes de un tipo de mantenimiento con `stream().filter()`. |
+| 4. Vehículos | Abre el CRUD de vehículos. |
+| 5. Volver | Regresa al menú principal. |
+
+### Operaciones de vehículos
+
+| Opción | Lógica |
+| :--- | :--- |
+| 1. Listar | Muestra todos los vehículos. |
+| 2. Buscar por placa | Busca el vehículo por su placa. |
+| 3. Agregar | Valida la placa, que no esté repetida, la marca y que el cliente exista. |
+| 4. Modificar | Busca por placa, muestra los valores actuales y guarda los cambios. Enter conserva el valor actual. |
+| 5. Eliminar | Pide confirmación (`s/n`). No se puede eliminar un vehículo que tenga servicios registrados. |
+| 6. Volver | Regresa al menú de servicios. |
+
+### Reglas de negocio
+
+- **Fecha y estado automáticos:** al registrar una orden, la fecha de recepción es la actual y el estado es **Pendiente** (`ESTADO_PENDIENTE = 1`); `fecha_entrega` queda vacía hasta la entrega.
+- **Validaciones de la orden:** el vehículo y el tipo de mantenimiento deben existir, la descripción es obligatoria y la mano de obra no puede ser negativa.
+- **Placa guatemalteca:** tipo + 3 números + 3 letras. Se acepta con guion, espacios o minúsculas (`p-512dfg`) y se guarda normalizada (`P512DFG`).
+
+| Tipo | Significado | Tipo | Significado |
+| :---: | :--- | :---: | :--- |
+| `P` | Particular | `O` | Oficial |
+| `M` | Moto | `TC` | Transporte de carga |
+| `C` | Comercial | `CD` | Cuerpo diplomático |
+| `A` | Alquiler | `MI` | Misión internacional |
+| `U` | Urbano | | |
+
+### Preparar la base de datos
+
+1. Ejecuta [`database/schema.sql`](database/schema.sql) y luego [`database/data.sql`](database/data.sql).
+2. `data.sql` carga los ids fijos de `servicio_estados` y `mantenimiento_tipos` que usa el código. Sin ellos, al registrar una orden aparece *"No hay tipos de mantenimiento registrados"*.
+
+> ⚠️ `schema.sql` borra y vuelve a crear la base `car_motors`.
+
 ## Reporte de tiempos promedio de reparación
 
 Muestra cuánto tarda el taller en completar un servicio y compara el mantenimiento preventivo con el correctivo. Al iniciar el programa, elige el rol **Administrador** y abre `6. Reportes (Administrador)` → `1. Ver Tiempos Promedio de Reparación`.
@@ -261,4 +345,15 @@ El rol solo controla qué opciones se muestran: todavía no hay usuarios ni cont
 - La duración es tiempo de calendario: incluye noches y fines de semana.
 - Los servicios sin entrega no se incluyen, y los que tienen una entrega anterior a la recepción se descartan.
 - Los servicios sin tipo de mantenimiento se agrupan como `Sin clasificar`.
+
+### Cambios en esta etapa
+
+- `ServicioDAO` reutiliza la misma consulta con `JOIN` (tipo, estado y placa) para el reporte y para el listado de órdenes.
+- `ReporteController` usa la misma instancia de `ServicioService` que el módulo de servicios; se crea una sola vez en `Main`.
+- Las órdenes entregadas de `data.sql` alimentan el reporte. Con esos datos el resultado es:
+
+| Tipo de mantenimiento | Tiempo promedio |
+| :--- | :--- |
+| Preventivo | 0 días, 8 horas, 15 minutos |
+| Correctivo | 2 días, 14 horas, 15 minutos |
 
