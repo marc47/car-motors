@@ -15,6 +15,8 @@ public class Servicio {
     private String descripcionProblema;
     private BigDecimal costoManoObra;
     private int estadoId;
+    private String estado;      // nombre del estado (viene del JOIN con servicio_estados)
+    private String placa;       // placa del vehiculo (viene del JOIN con vehiculos)
 
     public Servicio() {
     }
@@ -91,9 +93,25 @@ public class Servicio {
         this.estadoId = estadoId;
     }
 
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        this.estado = estado;
+    }
+
+    public String getPlaca() {
+        return placa;
+    }
+
+    public void setPlaca(String placa) {
+        this.placa = placa;
+    }
+
     @Override
     public String toString() {
-        return "Servicio{id=" + id + ", mantenimientoTipo=" + mantenimientoTipo
-                + ", fechaRecepcion=" + fechaRecepcion + ", fechaEntrega=" + fechaEntrega + '}';
+        return "Servicio{id=" + id + ", placa=" + placa + ", mantenimientoTipo=" + mantenimientoTipo
+                + ", estado=" + estado + ", fechaRecepcion=" + fechaRecepcion + ", fechaEntrega=" + fechaEntrega + '}';
     }
 }
